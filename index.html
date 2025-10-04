@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcule Sua Economia Solar - ZR Energy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-hero {
+            background: linear-gradient(135deg, #3796E2 0%, #1A2341 100%);
+        }
+        
+        .gradient-button {
+            background: linear-gradient(135deg, #7BC544 0%, #3796E2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-button:hover {
+            background: linear-gradient(135deg, #6BA83A 0%, #2B7BC9 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(123, 197, 68, 0.3);
+        }
+        
+        .pulse-animation {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(123, 197, 68, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(123, 197, 68, 0.6);
+            }
+        }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 35, 65, 0.1);
+        }
+        
+        .text-primary {
+            color: #1A2341;
+        }
+        
+        .text-electric {
+            color: #3796E2;
+        }
+        
+        .text-solar {
+            color: #7BC544;
+        }
+        
+        .text-energy {
+            color: #F98822;
+        }
+        
+        .bg-primary {
+            background-color: #1A2341;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    
+    <!-- SEÇÃO ÚNICA - TUDO INTEGRADO -->
+    <section class="bg-primary min-h-screen py-8 px-4 flex flex-col justify-center">
+        <div class="max-w-6xl mx-auto w-full">
+            
+            <!-- Cabeçalho -->
+            <div class="text-center mb-8">
+
+                
+                <!-- Chamada Principal -->
+                <h1 class="text-3xl md:text-5xl font-bold text-white mb-3 leading-tight">
+                    Calcule Sua <span class="text-solar">Economia Solar!</span>
+                </h1>
+                
+                <!-- Benefício -->
+                <p class="text-base md:text-lg text-blue-100 mb-4 max-w-2xl mx-auto leading-relaxed">
+                    Saiba em <span class="text-energy font-bold">segundos</span> quanto você economizará por mês
+                </p>
+                
+                <!-- Elementos de Credibilidade -->
+                <div class="flex justify-center items-center gap-4 mb-6 text-blue-200 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="text-solar text-lg">✓</span>
+                        <span>100% Gratuito</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-energy text-lg">⚡</span>
+                        <span>Resultado Imediato</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-solar text-lg">💰</span>
+                        <span>Economize de Verdade</span>
+                    </div>
+                </div>
+                
+                <!-- Botões de Ação -->
+                <div class="flex justify-center items-center gap-3 mb-8">
+                    <button 
+                        onclick="document.getElementById('valor-conta').focus()"
+                        class="gradient-button pulse-animation text-white text-sm md:text-base font-bold py-3 px-4 rounded-2xl shadow-2xl hover:shadow-3xl transform transition-all duration-300 inline-flex items-center justify-center gap-2"
+                    >
+                        <span class="text-lg">💡</span>
+                        <span class="text-center">Insira o Valor da Sua Conta</span>
+                    </button>
+                    
+                    <a 
+                        href="https://wa.me/5541988457003?text=Olá!%20Gostaria%20de%20um%20orçamento%20solar%20personalizado.%20Podem%20me%20ajudar?"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="bg-green-600 hover:bg-green-700 text-white text-sm md:text-base font-bold py-3 px-4 rounded-2xl shadow-xl hover:shadow-2xl transform transition-all duration-300 inline-flex items-center justify-center gap-2"
+                    >
+                        <span class="text-lg">💬</span>
+                        <span class="text-center">Falar no WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- CALCULADORA INTEGRADA -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                
+                <!-- CARD 1: SEUS DADOS -->
+                <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-4 md:p-6">
+                    <div class="text-center mb-6">
+                        <div class="w-14 h-14 bg-gradient-to-br from-solar to-electric rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl text-white">📊</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary mb-1">Seus Dados</h3>
+                        <p class="text-sm text-gray-600">Informe os dados básicos</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- 1. Escolha o Tipo de Energia -->
+                        <div class="w-full">
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">Escolha o Tipo de Energia</label>
+                            <div class="flex gap-3">
+                                <button 
+                                    id="btn-solar" 
+                                    onclick="selecionarTipoEnergia('solar')"
+                                    class="flex-1 py-4 px-6 rounded-2xl font-bold text-white transition-all duration-300 bg-gradient-to-r from-green-500 to-green-600 shadow-lg transform hover:scale-105"
+                                >
+                                    ☀️ Solar
+                                </button>
+                                <button 
+                                    id="btn-assinatura" 
+                                    onclick="selecionarTipoEnergia('assinatura')"
+                                    class="flex-1 py-4 px-6 rounded-2xl font-bold text-gray-700 transition-all duration-300 bg-gray-200 hover:bg-gray-300"
+                                >
+                                    📋 Assinatura
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Selecione o tipo de energia desejado</p>
+                        </div>
+                        
+                        <!-- 2. Valor da Conta de Luz -->
+                        <div class="w-full">
+                            <label for="valor-conta" class="block text-sm font-semibold text-gray-700 mb-2">Valor da Conta de Luz (R$)</label>
+                            <input 
+                                type="number" 
+                                id="valor-conta" 
+                                placeholder="Ex: 500,00"
+                                class="w-full px-4 py-4 rounded-2xl text-lg font-semibold focus:outline-none transition-all duration-300 bg-green-50 text-green-800 shadow-inner"
+                                oninput="calcular()"
+                            >
+                            <p class="text-xs text-gray-500 mt-2">Digite o valor total da sua conta mensal</p>
+                        </div>
+                        
+                        <!-- 3. Campo Dinâmico (Tipo Imóvel ou Desconto) -->
+                        <div id="campo-dinamico-3" class="w-full">
+                            <!-- Conteúdo será inserido dinamicamente -->
+                        </div>
+                        
+                        <!-- 4. Campo Dinâmico (Estado ou Taxa Adesão) -->
+                        <div id="campo-dinamico-4" class="w-full">
+                            <!-- Conteúdo será inserido dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CARD 2: SIMULADOR DE ECONOMIA -->
+                <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-4 md:p-6">
+                    <div class="text-center mb-6">
+                        <div class="w-14 h-14 bg-gradient-to-br from-solar to-electric rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl text-white">💰</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary mb-1">Simulador de Economia</h3>
+                        <p class="text-sm text-gray-600">Veja quanto você vai economizar</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- 1. Economia Mensal -->
+                        <div id="card-economia-mensal" class="w-full bg-gradient-to-r from-green-50 to-green-100 rounded-2xl p-6 shadow-inner">
+                            <div class="text-center">
+                                <p class="text-sm font-semibold text-green-600 mb-2">💚 Economia Mensal</p>
+                                <p id="economia-mensal" class="text-4xl font-bold text-green-700 mb-2">R$ 0,00</p>
+                                <p class="text-xs text-green-500">Valor economizado por mês</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2. Economia em 1 Ano -->
+                        <div id="card-economia-anual" class="w-full bg-gradient-to-r from-green-50 to-green-100 rounded-2xl p-6 shadow-inner">
+                            <div class="text-center mb-4">
+                                <p class="text-sm font-semibold text-green-600 mb-2">📈 Economia em 1 Ano</p>
+                                <p id="economia-anual" class="text-3xl font-bold text-green-700 mb-4">R$ 0,00</p>
+                            </div>
+                            <!-- Barra de Progresso Animada -->
+                            <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                                <div id="barra-progresso" class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                            </div>
+                            <p class="text-xs text-green-500 text-center">Progresso da sua economia anual</p>
+                        </div>
+                        
+                        <!-- 3 e 4. Comparativo Lado a Lado -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- Sem Solar/Assinatura -->
+                            <div class="bg-red-50 rounded-2xl p-3 shadow-inner">
+                                <div class="text-center">
+                                    <p id="label-sem" class="text-xs font-semibold text-red-600 mb-1 whitespace-nowrap">😢 Sem Solar</p>
+                                    <p id="valor-sem" class="text-xl font-bold text-red-700">R$ 0,00</p>
+                                </div>
+                            </div>
+                            <!-- Com Solar/Assinatura -->
+                            <div id="card-com-energia" class="flex-1 bg-green-50 rounded-2xl p-3 shadow-inner">
+                                <div class="text-center">
+                                    <p id="label-com" class="text-xs font-semibold text-green-600 mb-1 whitespace-nowrap">😊 Com Solar</p>
+                                    <p id="valor-com" class="text-xl font-bold text-green-600">R$ 0,00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 5. Dica Valiosa -->
+                        <div class="w-full bg-gradient-to-r from-yellow-50 to-orange-50 rounded-2xl p-6 border-l-4 border-orange-400 shadow-inner">
+                            <div class="text-center">
+                                <p class="text-sm font-bold text-orange-600 mb-2">💡 Dica Valiosa</p>
+                                <p id="mensagem-dica" class="text-sm font-semibold text-orange-800">
+                                    Digite o valor da sua conta para descobrir sua economia!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CARD 3: SEU SISTEMA SOLAR/ASSINATURA -->
+<div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-4 md:p-6">
+                    <div class="text-center mb-6">
+                        <div class="w-14 h-14 bg-gradient-to-br from-solar to-electric rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <span id="icone-card3" class="text-2xl text-white">⚡</span>
+                        </div>
+                        <h3 id="titulo-card3" class="text-xl font-bold text-primary mb-1">Seu Sistema Solar</h3>
+                        <p id="subtitulo-card3" class="text-sm text-gray-600">Valores aproximados do seu projeto</p>
+                    </div>
+                    
+                    <!-- Conteúdo Dinâmico do Card 3 -->
+                    <div id="conteudo-card3" class="space-y-4">
+                        <!-- Conteúdo será inserido dinamicamente -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ - DENTRO DA MESMA SEÇÃO -->
+            <div class="max-w-4xl mx-auto mt-12 px-4">
+                
+                <!-- Título da Seção FAQ -->
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">
+                        Ainda com <span class="text-solar">dúvidas?</span>
+                    </h2>
+                    <p class="text-lg text-blue-200">Respondemos as mais comuns:</p>
+                </div>
+                
+                <!-- FAQ Items -->
+                <div class="space-y-4">
+                    
+                    <!-- FAQ 1 -->
+                    <div class="faq-item bg-white rounded-2xl shadow-lg border border-gray-200">
+                        <div class="faq-header cursor-pointer p-4 md:p-6 flex items-center justify-between hover:bg-gray-50 rounded-2xl" onclick="toggleFAQ(this)">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="text-solar text-xl">💰</span>
+                                <h3 class="text-sm md:text-base font-bold text-primary text-center flex-1">Quanto posso economizar com energia solar?</h3>
+                            </div>
+                            <span class="faq-icon text-xl font-bold text-solar">+</span>
+                        </div>
+                        <div class="faq-content p-6 pt-0 border-t border-gray-100" style="display: none;">
+                            <p class="text-gray-700 leading-relaxed">
+                                Com energia solar, você pode economizar até <strong class="text-electric">95% da sua conta de luz!</strong> A economia exata depende do seu consumo, localização e tipo de imóvel. Nossa calculadora mostra sua economia personalizada em tempo real. Em média, nossos clientes economizam entre <strong class="text-solar">R$ 200 a R$ 2.000 por mês</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 2 -->
+                    <div class="faq-item bg-white rounded-2xl shadow-lg border border-gray-200">
+                        <div class="faq-header cursor-pointer p-4 md:p-6 flex items-center justify-between hover:bg-gray-50 rounded-2xl" onclick="toggleFAQ(this)">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="text-electric text-xl">⏱️</span>
+                                <h3 class="text-sm md:text-base font-bold text-primary text-center flex-1">Quanto tempo leva para instalar o sistema solar?</h3>
+                            </div>
+                            <span class="faq-icon text-xl font-bold text-electric">+</span>
+                        </div>
+                        <div class="faq-content p-6 pt-0 border-t border-gray-100" style="display: none;">
+                            <p class="text-gray-700 leading-relaxed">
+                                O processo completo leva de <strong class="text-solar">30 a 60 dias</strong>. Isso inclui: projeto personalizado (5-7 dias), aprovação na distribuidora (15-30 dias), instalação física (1-2 dias) e conexão final (5-10 dias). Durante todo o processo, você acompanha o progresso através do nosso app.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 3 -->
+                    <div class="faq-item bg-white rounded-2xl shadow-lg border border-gray-200">
+                        <div class="faq-header cursor-pointer p-4 md:p-6 flex items-center justify-between hover:bg-gray-50 rounded-2xl" onclick="toggleFAQ(this)">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="text-energy text-xl">🏠</span>
+                                <h3 class="text-sm md:text-base font-bold text-primary text-center flex-1">Meu telhado serve para energia solar?</h3>
+                            </div>
+                            <span class="faq-icon text-xl font-bold text-energy">+</span>
+                        </div>
+                        <div class="faq-content p-6 pt-0 border-t border-gray-100" style="display: none;">
+                            <p class="text-gray-700 leading-relaxed">
+                                <strong class="text-primary">95% dos telhados são compatíveis!</strong> Analisamos: orientação solar, sombreamento, estrutura e área disponível. Trabalhamos com telhados de cerâmica, metálico, laje e fibrocimento. Mesmo com limitações, encontramos soluções como carports ou sistemas no solo.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 4 -->
+                    <div class="faq-item bg-white rounded-2xl shadow-lg border border-gray-200">
+                        <div class="faq-header cursor-pointer p-4 md:p-6 flex items-center justify-between hover:bg-gray-50 rounded-2xl" onclick="toggleFAQ(this)">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="text-solar text-xl">💳</span>
+                                <h3 class="text-sm md:text-base font-bold text-primary text-center flex-1">Como funciona o financiamento solar?</h3>
+                            </div>
+                            <span class="faq-icon text-xl font-bold text-solar">+</span>
+                        </div>
+                        <div class="faq-content p-6 pt-0 border-t border-gray-100" style="display: none;">
+                            <p class="text-gray-700 leading-relaxed">
+                                Oferecemos financiamento em até <strong class="text-electric">120x com taxas especiais</strong>. A parcela geralmente fica igual ou menor que sua conta de luz atual. Você pode financiar até 100% do projeto. Trabalhamos com os melhores bancos e temos aprovação rápida, muitas vezes no mesmo dia.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 5 -->
+                    <div class="faq-item bg-white rounded-2xl shadow-lg border border-gray-200">
+                        <div class="faq-header cursor-pointer p-4 md:p-6 flex items-center justify-between hover:bg-gray-50 rounded-2xl" onclick="toggleFAQ(this)">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="text-primary text-xl">📋</span>
+                                <h3 class="text-sm md:text-base font-bold text-primary text-center flex-1">O que é assinatura de energia solar?</h3>
+                            </div>
+                            <span class="faq-icon text-xl font-bold text-primary">+</span>
+                        </div>
+                        <div class="faq-content p-6 pt-0 border-t border-gray-100" style="display: none;">
+                            <p class="text-gray-700 leading-relaxed">
+                                É energia solar <strong class="text-energy">sem investimento inicial!</strong> Você assina um plano e recebe desconto direto na conta de luz (10% a 30%). Sem obras no seu imóvel, sem manutenção, pode cancelar quando quiser. Ideal para quem quer economia imediata sem desembolso.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 6 -->
+                    <div class="faq-item bg-white rounded-2xl shadow-lg border border-gray-200">
+                        <div class="faq-header cursor-pointer p-4 md:p-6 flex items-center justify-between hover:bg-gray-50 rounded-2xl" onclick="toggleFAQ(this)">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="text-electric text-xl">🔧</span>
+                                <h3 class="text-sm md:text-base font-bold text-primary text-center flex-1">Preciso fazer manutenção nos painéis solares?</h3>
+                            </div>
+                            <span class="faq-icon text-xl font-bold text-electric">+</span>
+                        </div>
+                        <div class="faq-content p-6 pt-0 border-t border-gray-100" style="display: none;">
+                            <p class="text-gray-700 leading-relaxed">
+                                A manutenção é <strong class="text-solar">mínima e simples!</strong> Apenas limpeza semestral (chuva já ajuda muito) e inspeção visual anual. Oferecemos plano de manutenção opcional. Os painéis têm garantia de 25 anos e os inversores de 10-12 anos. Sistema muito confiável!
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 7 -->
+                    <div class="faq-item bg-white rounded-2xl shadow-lg border border-gray-200">
+                        <div class="faq-header cursor-pointer p-4 md:p-6 flex items-center justify-between hover:bg-gray-50 rounded-2xl" onclick="toggleFAQ(this)">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="text-solar text-xl">☁️</span>
+                                <h3 class="text-sm md:text-base font-bold text-primary text-center flex-1">E se não tiver sol? O sistema funciona?</h3>
+                            </div>
+                            <span class="faq-icon text-xl font-bold text-solar">+</span>
+                        </div>
+                        <div class="faq-content p-6 pt-0 border-t border-gray-100" style="display: none;">
+                            <p class="text-gray-700 leading-relaxed">
+                                <strong class="text-primary">Sim, funciona mesmo com nuvens!</strong> Os painéis captam luz difusa também. Em dias nublados, produzem 10-25% da capacidade. O sistema de compensação da distribuidora equilibra a produção ao longo do mês. Brasil tem excelente irradiação solar o ano todo.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 8 -->
+                    <div class="faq-item bg-white rounded-2xl shadow-lg border border-gray-200">
+                        <div class="faq-header cursor-pointer p-4 md:p-6 flex items-center justify-between hover:bg-gray-50 rounded-2xl" onclick="toggleFAQ(this)">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="text-energy text-xl">📊</span>
+                                <h3 class="text-sm md:text-base font-bold text-primary text-center flex-1">Como acompanho a produção de energia?</h3>
+                            </div>
+                            <span class="faq-icon text-xl font-bold text-energy">+</span>
+                        </div>
+                        <div class="faq-content p-6 pt-0 border-t border-gray-100" style="display: none;">
+                            <p class="text-gray-700 leading-relaxed">
+                                Através do nosso <strong class="text-electric">app exclusivo!</strong> Veja em tempo real: produção de energia, economia do mês, histórico completo, previsão do tempo e alertas. Também enviamos relatórios mensais por email. Tudo muito simples e visual para você acompanhar seus resultados.
+                            </p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+            
+            <!-- RODAPÉ INTEGRADO -->
+            <div class="max-w-4xl mx-auto mt-12 text-center px-4">
+                
+                <!-- Reafirmação -->
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
+                    Pronto para <span class="text-solar">economizar</span>?
+                </h2>
+                
+                <p class="text-blue-200 text-base mb-6 max-w-2xl mx-auto">
+                    Milhares de brasileiros já descobriram quanto podem economizar com energia solar. 
+                    <span class="text-energy font-semibold">Seja o próximo!</span>
+                </p>
+                
+                <!-- BOTÕES FINAIS -->
+                <div class="flex justify-center items-center gap-3 mb-8">
+                    <button 
+                        onclick="scrollToCalculadora()"
+                        class="gradient-button text-white text-sm md:text-base font-bold py-3 px-4 rounded-2xl shadow-2xl hover:shadow-3xl transform transition-all duration-300 inline-flex items-center justify-center gap-2"
+                    >
+                        <span class="text-lg">🧮</span>
+                        <span class="text-center">Calcular Novamente</span>
+                        <span class="text-lg">↑</span>
+                    </button>
+                    
+                    <a 
+                        href="https://wa.me/5541988457003?text=Olá!%20Gostaria%20de%20um%20orçamento%20solar%20personalizado.%20Podem%20me%20ajudar?."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="bg-green-600 hover:bg-green-700 text-white text-sm md:text-base font-bold py-3 px-4 rounded-2xl shadow-xl hover:shadow-2xl transform transition-all duration-300 inline-flex items-center justify-center gap-2"
+                    >
+                        <span class="text-lg">💬</span>
+                        <span class="text-center">Falar no WhatsApp</span>
+                        <span class="text-lg">📱</span>
+                    </a>
+                </div>
+                
+                <!-- RODAPÉ COMPLETO -->
+                <div class="border-t border-blue-800 pt-8 mt-8">
+                    
+                    <!-- Seção Fale Conosco -->
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-bold text-white mb-4">
+                            <span class="text-solar">📞</span> Ou Ligue
+                        </h3>
+                        
+                        <div class="flex flex-col gap-3">
+                            <!-- Telefone 1 -->
+                            <a 
+                                href="tel:+5541988457003" 
+                                class="bg-blue-700 hover:bg-blue-600 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transform transition-all duration-300 inline-flex items-center justify-center gap-3 w-full"
+                            >
+                                <span class="text-lg">📱</span>
+                                <div class="text-center">
+                                    <p class="text-base font-bold">(41) 98845-7003</p>
+                                </div>
+                            </a>
+                            
+                            <!-- Telefone 2 -->
+                            <a 
+                                href="tel:+5541998789249" 
+                                class="bg-blue-700 hover:bg-blue-600 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transform transition-all duration-300 inline-flex items-center justify-center gap-3 w-full"
+                            >
+                                <span class="text-lg">📱</span>
+                                <div class="text-center">
+                                    <p class="text-base font-bold">(41) 99878-9249</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Informações da Empresa -->
+                    <div class="border-t border-blue-800 pt-6">
+                        <p class="text-blue-300 text-sm text-center">
+                            © 2024 ZR Energy - Soluções Energéticas
+                        </p>
+                        <p class="text-blue-400 text-xs mt-1 text-center">
+                            Transformando energia em economia sustentável
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Variável global para controlar o tipo de energia selecionado
+        let tipoEnergiaSelecionado = 'solar';
+        
+        // Estados brasileiros com irradiação solar
+        const estadosBrasil = {
+            'AC': { nome: 'Acre', irradiacao: '4.2' },
+            'AL': { nome: 'Alagoas', irradiacao: '5.1' },
+            'AP': { nome: 'Amapá', irradiacao: '4.8' },
+            'AM': { nome: 'Amazonas', irradiacao: '4.3' },
+            'BA': { nome: 'Bahia', irradiacao: '5.4' },
+            'CE': { nome: 'Ceará', irradiacao: '5.6' },
+            'DF': { nome: 'Distrito Federal', irradiacao: '5.2' },
+            'ES': { nome: 'Espírito Santo', irradiacao: '4.9' },
+            'GO': { nome: 'Goiás', irradiacao: '5.3' },
+            'MA': { nome: 'Maranhão', irradiacao: '5.2' },
+            'MT': { nome: 'Mato Grosso', irradiacao: '5.4' },
+            'MS': { nome: 'Mato Grosso do Sul', irradiacao: '5.1' },
+            'MG': { nome: 'Minas Gerais', irradiacao: '5.0' },
+            'PA': { nome: 'Pará', irradiacao: '4.7' },
+            'PB': { nome: 'Paraíba', irradiacao: '5.5' },
+            'PR': { nome: 'Paraná', irradiacao: '4.5' },
+            'PE': { nome: 'Pernambuco', irradiacao: '5.4' },
+            'PI': { nome: 'Piauí', irradiacao: '5.3' },
+            'RJ': { nome: 'Rio de Janeiro', irradiacao: '4.8' },
+            'RN': { nome: 'Rio Grande do Norte', irradiacao: '5.7' },
+            'RS': { nome: 'Rio Grande do Sul', irradiacao: '4.3' },
+            'RO': { nome: 'Rondônia', irradiacao: '4.4' },
+            'RR': { nome: 'Roraima', irradiacao: '4.9' },
+            'SC': { nome: 'Santa Catarina', irradiacao: '4.2' },
+            'SP': { nome: 'São Paulo', irradiacao: '4.6' },
+            'SE': { nome: 'Sergipe', irradiacao: '5.2' },
+            'TO': { nome: 'Tocantins', irradiacao: '5.1' }
+        };
+
+        function scrollToCalculadora() {
+            document.getElementById('valor-conta').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+            document.getElementById('valor-conta').focus();
+        }
+        
+        function toggleFAQ(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+                icon.textContent = '−';
+            } else {
+                content.style.display = 'none';
+                icon.textContent = '+';
+            }
+        }
+        
+        function selecionarTipoEnergia(tipo) {
+            tipoEnergiaSelecionado = tipo;
+            
+            // Atualizar botões
+            const btnSolar = document.getElementById('btn-solar');
+            const btnAssinatura = document.getElementById('btn-assinatura');
+            
+            if (tipo === 'solar') {
+                // Botão Solar ativo (verde)
+                btnSolar.className = 'flex-1 py-4 px-6 rounded-2xl font-bold text-white transition-all duration-300 bg-gradient-to-r from-green-500 to-green-600 shadow-lg transform hover:scale-105';
+                btnAssinatura.className = 'flex-1 py-4 px-6 rounded-2xl font-bold text-gray-700 transition-all duration-300 bg-gray-200 hover:bg-gray-300';
+                
+                // Atualizar todas as cores para VERDE
+                atualizarCoresParaSolar();
+            } else {
+                // Botão Assinatura ativo (azul)
+                btnSolar.className = 'flex-1 py-4 px-6 rounded-2xl font-bold text-gray-700 transition-all duration-300 bg-gray-200 hover:bg-gray-300';
+                btnAssinatura.className = 'flex-1 py-4 px-6 rounded-2xl font-bold text-white transition-all duration-300 bg-gradient-to-r from-blue-500 to-blue-600 shadow-lg transform hover:scale-105';
+                
+                // Atualizar todas as cores para AZUL
+                atualizarCoresParaAssinatura();
+            }
+            
+            // Atualizar campos dinâmicos
+            atualizarCamposDinamicos();
+            
+            // ATUALIZAR LABELS DOS BOTÕES COMPARATIVOS IMEDIATAMENTE
+            if (tipoEnergiaSelecionado === 'solar') {
+                document.getElementById('label-sem').textContent = '😢 Sem Solar';
+                document.getElementById('label-com').textContent = '😊 Com Solar';
+            } else {
+                document.getElementById('label-sem').textContent = '😢 Sem Assinatura';
+                document.getElementById('label-com').textContent = '😊 Com Assinatura';
+            }
+            
+            // Recalcular
+            calcular();
+        }
+        
+        function atualizarCoresParaSolar() {
+            // Campo de entrada
+            const valorConta = document.getElementById('valor-conta');
+            valorConta.className = 'w-full px-4 py-4 rounded-2xl text-lg font-semibold focus:outline-none transition-all duration-300 bg-green-50 text-green-800 shadow-inner';
+            
+            // Card Economia Mensal - CORAÇÃO VERDE E FONTE VERDE
+            const cardEconomiaMensal = document.getElementById('card-economia-mensal');
+            cardEconomiaMensal.className = 'w-full bg-gradient-to-r from-green-50 to-green-100 rounded-2xl p-6 shadow-inner';
+            cardEconomiaMensal.querySelector('p').className = 'text-sm font-semibold text-green-600 mb-2';
+            cardEconomiaMensal.querySelector('p').textContent = '💚 Economia Mensal';
+            document.getElementById('economia-mensal').className = 'text-4xl font-bold text-green-700 mb-2';
+            // Texto explicativo também em verde
+            cardEconomiaMensal.querySelectorAll('p')[2].className = 'text-xs text-green-500';
+            
+            // Card Economia Anual
+            const cardEconomiaAnual = document.getElementById('card-economia-anual');
+            cardEconomiaAnual.className = 'w-full bg-gradient-to-r from-green-50 to-green-100 rounded-2xl p-6 shadow-inner';
+            cardEconomiaAnual.querySelector('p').className = 'text-sm font-semibold text-green-600 mb-2';
+            document.getElementById('economia-anual').className = 'text-3xl font-bold text-green-700 mb-4';
+            // Texto explicativo também em verde
+            cardEconomiaAnual.querySelectorAll('p')[2].className = 'text-xs text-green-500 text-center';
+            
+            // Barra de progresso
+            document.getElementById('barra-progresso').className = 'bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full transition-all duration-1000 ease-out';
+            
+            // Cards Comparativos - Sem Solar/Assinatura
+            document.getElementById('label-sem').className = 'text-xs font-semibold text-red-600 mb-1 whitespace-nowrap';
+            document.getElementById('valor-sem').className = 'text-xl font-bold text-red-700';
+            
+            // Card Com Energia
+            const cardComEnergia = document.getElementById('card-com-energia');
+            cardComEnergia.className = 'flex-1 bg-green-50 rounded-2xl p-3 shadow-inner';
+            document.getElementById('label-com').className = 'text-xs font-semibold text-green-600 mb-1 whitespace-nowrap';
+            document.getElementById('valor-com').className = 'text-xl font-bold text-green-600';
+        }
+        
+        function atualizarCoresParaAssinatura() {
+            // Campo de entrada
+            const valorConta = document.getElementById('valor-conta');
+            valorConta.className = 'w-full px-4 py-4 rounded-2xl text-lg font-semibold focus:outline-none transition-all duration-300 bg-blue-50 text-blue-800 shadow-inner';
+            
+            // Card Economia Mensal
+            const cardEconomiaMensal = document.getElementById('card-economia-mensal');
+            cardEconomiaMensal.className = 'w-full bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 shadow-inner';
+            cardEconomiaMensal.querySelector('p').className = 'text-sm font-semibold text-blue-600 mb-2';
+            cardEconomiaMensal.querySelector('p').textContent = '💙 Economia Mensal';
+            document.getElementById('economia-mensal').className = 'text-4xl font-bold text-blue-700 mb-2';
+            // Texto explicativo também em azul
+            cardEconomiaMensal.querySelectorAll('p')[2].className = 'text-xs text-blue-500';
+            
+            // Card Economia Anual
+            const cardEconomiaAnual = document.getElementById('card-economia-anual');
+            cardEconomiaAnual.className = 'w-full bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 shadow-inner';
+            cardEconomiaAnual.querySelector('p').className = 'text-sm font-semibold text-blue-600 mb-2';
+            document.getElementById('economia-anual').className = 'text-3xl font-bold text-blue-700 mb-4';
+            // Texto explicativo também em azul
+            cardEconomiaAnual.querySelectorAll('p')[2].className = 'text-xs text-blue-500 text-center';
+            
+            // Barra de progresso
+            document.getElementById('barra-progresso').className = 'bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all duration-1000 ease-out';
+            
+            // Cards Comparativos - Sem Solar/Assinatura
+            document.getElementById('label-sem').className = 'text-xs font-semibold text-red-600 mb-1 whitespace-nowrap';
+            document.getElementById('valor-sem').className = 'text-xl font-bold text-red-700';
+            
+            // Card Com Energia
+            const cardComEnergia = document.getElementById('card-com-energia');
+            cardComEnergia.className = 'flex-1 bg-blue-50 rounded-2xl p-3 shadow-inner';
+            document.getElementById('label-com').className = 'text-xs font-semibold text-blue-600 mb-1 whitespace-nowrap';
+            document.getElementById('valor-com').className = 'text-xl font-bold text-blue-600';
+        }
+        
+        function atualizarCamposDinamicos() {
+            const campo3 = document.getElementById('campo-dinamico-3');
+            const campo4 = document.getElementById('campo-dinamico-4');
+            
+            if (tipoEnergiaSelecionado === 'solar') {
+                // Campo 3: Tipo de Imóvel (VERDE)
+                campo3.innerHTML = `
+                    <label for="tipo-imovel" class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Imóvel</label>
+                    <select 
+                        id="tipo-imovel" 
+                        class="w-full px-4 py-4 rounded-2xl text-lg font-semibold focus:outline-none transition-all duration-300 bg-green-50 text-green-800 shadow-inner"
+                        onchange="calcular()"
+                    >
+                        <option value="residencial">🏠 Residencial</option>
+                        <option value="comercial">🏢 Comercial</option>
+                        <option value="industrial">🏭 Industrial</option>
+                        <option value="rural">🌾 Rural</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-2">Selecione o tipo do seu imóvel</p>
+                `;
+                
+                // Campo 4: Estado (VERDE)
+                let optionsEstados = '';
+                for (const [sigla, dados] of Object.entries(estadosBrasil)) {
+                    optionsEstados += `<option value="${sigla}">${dados.nome} (${dados.irradiacao} kWh/m²/dia)</option>`;
+                }
+                
+                campo4.innerHTML = `
+                    <label for="estado" class="block text-sm font-semibold text-gray-700 mb-2">Seu Estado</label>
+                    <select 
+                        id="estado" 
+                        class="w-full px-4 py-4 rounded-2xl text-lg font-semibold focus:outline-none transition-all duration-300 bg-green-50 text-green-800 shadow-inner"
+                        onchange="calcular()"
+                    >
+                        ${optionsEstados}
+                    </select>
+                    <p class="text-xs text-gray-500 mt-2">Escolha seu estado para cálculo preciso</p>
+                `;
+            } else {
+                // Campo 3: Desconto Oferecido (AZUL)
+                campo3.innerHTML = `
+                    <label for="desconto-oferecido" class="block text-sm font-semibold text-gray-700 mb-2">Desconto Oferecido (%)</label>
+                    <select 
+                        id="desconto-oferecido" 
+                        class="w-full px-4 py-4 rounded-2xl text-lg font-semibold focus:outline-none transition-all duration-300 bg-blue-50 text-blue-800 shadow-inner"
+                        onchange="calcular()"
+                    >
+                        <option value="10">10% de Desconto</option>
+                        <option value="15">15% de Desconto</option>
+                        <option value="20">20% de Desconto</option>
+                        <option value="25">25% de Desconto</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-2">Selecione o percentual de desconto disponível</p>
+                `;
+                
+                // Campo 4: Taxa de Adesão (AZUL)
+                campo4.innerHTML = `
+                    <label for="taxa-adesao" class="block text-sm font-semibold text-gray-700 mb-2">Taxa de Adesão (R$)</label>
+                    <select 
+                        id="taxa-adesao" 
+                        class="w-full px-4 py-4 rounded-2xl text-lg font-semibold focus:outline-none transition-all duration-300 bg-blue-50 text-blue-800 shadow-inner"
+                        onchange="calcular()"
+                    >
+                        <option value="0">R$ 0,00 - Sem Taxa</option>
+                        <option value="50">R$ 50,00</option>
+                        <option value="100">R$ 100,00</option>
+                        <option value="150">R$ 150,00</option>
+                        <option value="200">R$ 200,00</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-2">Taxa única para ativação do serviço</p>
+                `;
+            }
+            
+            // Atualizar Card 3
+            atualizarCard3();
+        }
+        
+        function atualizarCard3() {
+            const icone = document.getElementById('icone-card3');
+            const titulo = document.getElementById('titulo-card3');
+            const subtitulo = document.getElementById('subtitulo-card3');
+            const conteudo = document.getElementById('conteudo-card3');
+            
+            if (tipoEnergiaSelecionado === 'solar') {
+                icone.textContent = '⚡';
+                titulo.textContent = 'Seu Sistema Solar';
+                subtitulo.textContent = 'Valores aproximados do seu projeto';
+                
+                conteudo.innerHTML = `
+                    <!-- Linha 1: Potência, Painéis, Área -->
+                    <div class="grid grid-cols-3 gap-3 mb-4">
+                        <div class="bg-green-50 rounded-2xl p-4 shadow-inner">
+                            <div class="text-center">
+                                <p class="text-xs font-semibold text-green-600 mb-1">⚡ Potência</p>
+                                <p id="potencia-sistema" class="text-lg font-bold text-green-700">0 kWp</p>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 rounded-2xl p-4 shadow-inner">
+                            <div class="text-center">
+                                <p class="text-xs font-semibold text-green-600 mb-1">☀️ Painéis</p>
+                                <p id="paineis-solares" class="text-lg font-bold text-green-700">0</p>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 rounded-2xl p-4 shadow-inner">
+                            <div class="text-center">
+                                <p class="text-xs font-semibold text-green-600 mb-1">📐 Área</p>
+                                <p id="area-trabalho" class="text-lg font-bold text-green-700">0 m²</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Linha 2: Financiamento -->
+                    <div class="bg-green-50 rounded-2xl p-4 shadow-inner mb-4">
+                        <div class="text-center mb-3">
+                            <p class="text-sm font-semibold text-green-600">💳 Financiamento Solar</p>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-green-700">12x:</span>
+                                <span id="parcela-12x" class="font-bold text-green-700">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-green-700">24x:</span>
+                                <span id="parcela-24x" class="font-bold text-green-700">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-green-700">36x:</span>
+                                <span id="parcela-36x" class="font-bold text-green-700">R$ 0,00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Linha 3: Investimento e Economia -->
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="bg-orange-100 rounded-2xl p-4 shadow-inner">
+                            <div class="text-center">
+                                <p class="text-xs font-semibold text-orange-600 mb-1">💎 Investimento</p>
+                                <p id="total-investimento" class="text-lg font-bold text-orange-700">R$ 0,00</p>
+                            </div>
+                        </div>
+                        <div class="bg-green-600 rounded-2xl p-4 shadow-inner">
+                            <div class="text-center">
+                                <p class="text-xs font-semibold text-green-100 mb-1">💰 Economia</p>
+                                <p id="economia-mensal-card3" class="text-lg font-bold text-green-100">R$ 0,00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Linha 4: Investimento Selic -->
+                    <div class="bg-white rounded-2xl p-4 border-2 border-green-200">
+                        <div class="text-center">
+                            <p id="texto-selic" class="text-xs text-gray-500 mb-2">Investindo R$ 0,00/mês na Selic por 10 anos:</p>
+                            <p id="valor-selic" class="text-2xl font-bold text-green-700 mb-1">R$ 0,00</p>
+                            <p class="text-xs text-gray-400">*Selic atual 10,75% ao ano</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                icone.textContent = '📋';
+                titulo.textContent = 'Sua Assinatura';
+                subtitulo.textContent = 'Benefícios da assinatura';
+                
+                conteudo.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 rounded-2xl p-4 shadow-inner">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-blue-600">💳 Taxa de Adesão</p>
+                                    <p id="taxa-adesao-valor" class="text-lg font-bold text-blue-700">R$ 0,00</p>
+                                </div>
+                                <div class="text-2xl">💳</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-2xl p-4 shadow-inner">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-blue-600">🎯 Desconto Aplicado</p>
+                                    <p id="desconto-aplicado" class="text-lg font-bold text-blue-700">0%</p>
+                                </div>
+                                <div class="text-2xl">🎯</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-700 rounded-2xl p-4 shadow-inner">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-blue-100">📊 Nova Conta Mensal</p>
+                                    <p id="nova-conta-mensal" class="text-lg font-bold text-white">R$ 0,00</p>
+                                </div>
+                                <div class="text-2xl text-blue-100">📊</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-2xl p-4 shadow-inner">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-blue-600">🚀 Sem Investimento</p>
+                                    <p class="text-sm text-blue-700">Economia imediata</p>
+                                </div>
+                                <div class="text-2xl">🚀</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-2xl p-4 shadow-inner">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-blue-600">🔄 Flexibilidade</p>
+                                    <p class="text-sm text-blue-700">Cancele quando quiser</p>
+                                </div>
+                                <div class="text-2xl">🔄</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-2xl p-4 shadow-inner">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-blue-600">⚡ Economia Imediata</p>
+                                    <p class="text-sm text-blue-700">Desconto na próxima conta</p>
+                                </div>
+                                <div class="text-2xl">⚡</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-2xl p-4 shadow-inner">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-blue-600">🏠 Sem Obras</p>
+                                    <p class="text-sm text-blue-700">Nenhuma instalação necessária</p>
+                                </div>
+                                <div class="text-2xl">🏠</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        function calcular() {
+            const valorDigitado = document.getElementById('valor-conta').value;
+            const valorConta = parseFloat(valorDigitado) || 0;
+            
+            // Se valor for zero ou negativo, resetar tudo
+            if (valorConta <= 0) {
+                resetarValores();
+                return;
+            }
+            
+            // Validação: não aceitar valores que começam com zero (como 000123)
+            if (valorDigitado.startsWith('0') && valorDigitado.length > 1 && valorDigitado !== '0') {
+                resetarValores();
+                document.getElementById('mensagem-dica').textContent = 'Valores de conta de luz não podem começar com zero!';
+                return;
+            }
+            
+            // Validação: não existe energia que comece com valor zero
+            // Se o valor digitado for muito baixo (menor que 30), também resetar
+            if (valorConta < 30) {
+                resetarValores();
+                document.getElementById('mensagem-dica').textContent = 'Digite um valor válido para sua conta de luz (mínimo R$ 30,00)';
+                return;
+            }
+            
+            if (tipoEnergiaSelecionado === 'solar') {
+                calcularSolar(valorConta);
+            } else {
+                calcularAssinatura(valorConta);
+            }
+            
+            // Atualizar barra de progresso
+            const economiaAnual = parseFloat(document.getElementById('economia-anual').textContent.replace('R$ ', '').replace(/\./g, '').replace(',', '.')) || 0;
+            const porcentagem = Math.min((economiaAnual / 10000) * 100, 100); // Máximo 100%
+            document.getElementById('barra-progresso').style.width = porcentagem + '%';
+        }
+        
+        function calcularSolar(valorConta) {
+            // Obter tipo de imóvel e estado
+            const tipoImovelElement = document.getElementById('tipo-imovel');
+            const estadoElement = document.getElementById('estado');
+            
+            const tipoImovel = tipoImovelElement ? tipoImovelElement.value : 'residencial';
+            const estado = estadoElement ? estadoElement.value : 'SP';
+            
+            // Fatores de ajuste por tipo de imóvel
+            const fatoresImovel = {
+                'residencial': 1.0,
+                'comercial': 1.4,
+                'industrial': 1.8,
+                'rural': 1.2
+            };
+            
+            // Taxa da distribuidora (16% para residencial, 12% para outros)
+            const taxaBase = tipoImovel === 'residencial' ? 0.16 : 0.12;
+            const taxaDistribuidora = valorConta * taxaBase;
+            const economiaMensal = valorConta - taxaDistribuidora;
+            const economiaAnual = economiaMensal * 12;
+            
+            // Cálculo do sistema solar com ajustes
+            const fatorImovel = fatoresImovel[tipoImovel] || 1.0;
+            const irradiacaoEstado = estadosBrasil[estado] ? parseFloat(estadosBrasil[estado].irradiacao) : 4.6;
+            const fatorIrradiacao = irradiacaoEstado / 4.6; // Normalizado para SP
+            
+            const fatorPaineis = (valorConta / 500) * fatorImovel * fatorIrradiacao;
+            const paineisSolares = Math.round(10 * fatorPaineis);
+            const potenciaSistema = (5.75 * fatorPaineis).toFixed(2);
+            const areaTrabalho = (paineisSolares * 2.5).toFixed(1); // 2.5m² por painel
+            const totalInvestimento = 14995.26 * fatorPaineis;
+            
+            // Cálculo das parcelas (2% a.m.)
+            const jurosMensal = 0.02;
+            const calcularParcela = (valor, meses) => {
+                return (valor * jurosMensal * Math.pow(1 + jurosMensal, meses)) / (Math.pow(1 + jurosMensal, meses) - 1);
+            };
+            
+            const parcela12x = calcularParcela(totalInvestimento, 12);
+            const parcela24x = calcularParcela(totalInvestimento, 24);
+            const parcela36x = calcularParcela(totalInvestimento, 36);
+            
+            // Cálculo Selic corrigido (10,75% a.a.)
+            const taxaSelic = 0.1075;
+            const meses = 120; // 10 anos
+            const valorMensalSelic = economiaMensal;
+            const taxaMensal = Math.pow(1 + taxaSelic, 1/12) - 1; // Taxa mensal composta correta
+            
+            // Fórmula correta para valor futuro de anuidade
+            const valorFinalSelic = valorMensalSelic * (((Math.pow(1 + taxaMensal, meses) - 1) / taxaMensal));
+            
+            // Cálculo do total investido e lucro
+            const totalInvestidoSelic = valorMensalSelic * meses;
+            const lucroSelic = valorFinalSelic - totalInvestidoSelic;
+            
+            // Atualizar interface
+            document.getElementById('economia-mensal').textContent = `R$ ${economiaMensal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('economia-anual').textContent = `R$ ${economiaAnual.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('valor-sem').textContent = `R$ ${valorConta.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('valor-com').textContent = `R$ ${taxaDistribuidora.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            
+            // Card 3 - Sistema Solar
+            if (document.getElementById('potencia-sistema')) {
+                document.getElementById('potencia-sistema').textContent = `${potenciaSistema} kWp`;
+                document.getElementById('paineis-solares').textContent = paineisSolares;
+                document.getElementById('area-trabalho').textContent = `${areaTrabalho} m²`;
+                document.getElementById('total-investimento').textContent = `R$ ${totalInvestimento.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                document.getElementById('economia-mensal-card3').textContent = `R$ ${economiaMensal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                document.getElementById('parcela-12x').textContent = `R$ ${parcela12x.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                document.getElementById('parcela-24x').textContent = `R$ ${parcela24x.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                document.getElementById('parcela-36x').textContent = `R$ ${parcela36x.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                document.getElementById('texto-selic').textContent = `Investindo R$ ${economiaMensal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}/mês na Selic por 10 anos:`;
+                document.getElementById('valor-selic').textContent = `R$ ${valorFinalSelic.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            }
+            
+            // Mensagem motivacional
+            let mensagem = '';
+            if (valorConta < 200) {
+                mensagem = `🌱 Ótimo! Você economizará R$ ${economiaMensal.toLocaleString('pt-BR', {minimumFractionDigits: 2})} por mês!`;
+            } else if (valorConta < 500) {
+                mensagem = `🚀 Excelente! Sua economia anual será de R$ ${economiaAnual.toLocaleString('pt-BR', {minimumFractionDigits: 0})}!`;
+            } else if (valorConta < 1000) {
+                mensagem = `💰 Fantástico! Em 25 anos você economizará mais de R$ ${(economiaAnual * 25).toLocaleString('pt-BR', {minimumFractionDigits: 0})}!`;
+            } else {
+                mensagem = `🏆 Incrível! Sua economia será extraordinária de R$ ${economiaMensal.toLocaleString('pt-BR', {minimumFractionDigits: 2})} mensais!`;
+            }
+            
+            document.getElementById('mensagem-dica').textContent = mensagem;
+        }
+        
+        function calcularAssinatura(valorConta) {
+            const descontoElement = document.getElementById('desconto-oferecido');
+            const taxaElement = document.getElementById('taxa-adesao');
+            
+            const desconto = descontoElement ? parseFloat(descontoElement.value) : 15;
+            const taxaAdesao = taxaElement ? parseFloat(taxaElement.value) : 0;
+            
+            const valorDesconto = valorConta * (desconto / 100);
+            const novaContaMensal = valorConta - valorDesconto;
+            const economiaAnual = valorDesconto * 12;
+            
+            // Atualizar interface
+            document.getElementById('economia-mensal').textContent = `R$ ${valorDesconto.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('economia-anual').textContent = `R$ ${economiaAnual.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('valor-sem').textContent = `R$ ${valorConta.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('valor-com').textContent = `R$ ${novaContaMensal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            
+            // Card 3 - Assinatura - Sempre atualizar os valores
+            setTimeout(() => {
+                const taxaAdesaoValor = document.getElementById('taxa-adesao-valor');
+                const descontoAplicado = document.getElementById('desconto-aplicado');
+                const novaContaMensalElement = document.getElementById('nova-conta-mensal');
+                
+                if (taxaAdesaoValor) {
+                    taxaAdesaoValor.textContent = `R$ ${taxaAdesao.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                }
+                if (descontoAplicado) {
+                    descontoAplicado.textContent = `${desconto}%`;
+                }
+                if (novaContaMensalElement) {
+                    novaContaMensalElement.textContent = `R$ ${novaContaMensal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                }
+            }, 100);
+            
+            // Mensagem motivacional
+            let mensagem = '';
+            if (valorConta < 200) {
+                mensagem = `🌱 Ótimo! Você economizará R$ ${valorDesconto.toLocaleString('pt-BR', {minimumFractionDigits: 2})} por mês com a assinatura!`;
+            } else if (valorConta < 500) {
+                mensagem = `🚀 Excelente! Sua economia anual será de R$ ${economiaAnual.toLocaleString('pt-BR', {minimumFractionDigits: 0})} com desconto de ${desconto}%!`;
+            } else {
+                mensagem = `💰 Fantástico! Você pagará apenas R$ ${novaContaMensal.toLocaleString('pt-BR', {minimumFractionDigits: 2})} por mês!`;
+            }
+            
+            document.getElementById('mensagem-dica').textContent = mensagem;
+        }
+        
+        function resetarValores() {
+            document.getElementById('economia-mensal').textContent = 'R$ 0,00';
+            document.getElementById('economia-anual').textContent = 'R$ 0,00';
+            document.getElementById('valor-sem').textContent = 'R$ 0,00';
+            document.getElementById('valor-com').textContent = 'R$ 0,00';
+            document.getElementById('mensagem-dica').textContent = 'Digite o valor da sua conta para descobrir sua economia!';
+            document.getElementById('barra-progresso').style.width = '0%';
+            
+            // Resetar Card 3 - Sistema Solar
+            if (tipoEnergiaSelecionado === 'solar') {
+                if (document.getElementById('potencia-sistema')) {
+                    document.getElementById('potencia-sistema').textContent = '0 kWp';
+                    document.getElementById('paineis-solares').textContent = '0';
+                    document.getElementById('area-trabalho').textContent = '0 m²';
+                    document.getElementById('total-investimento').textContent = 'R$ 0,00';
+                    document.getElementById('economia-mensal-card3').textContent = 'R$ 0,00';
+                    document.getElementById('parcela-12x').textContent = 'R$ 0,00';
+                    document.getElementById('parcela-24x').textContent = 'R$ 0,00';
+                    document.getElementById('parcela-36x').textContent = 'R$ 0,00';
+                    document.getElementById('texto-selic').textContent = 'Investindo R$ 0,00/mês na Selic por 10 anos:';
+                    document.getElementById('valor-selic').textContent = 'R$ 0,00';
+                }
+            } else {
+                // Resetar Card 3 - Assinatura
+                setTimeout(() => {
+                    const taxaAdesaoValor = document.getElementById('taxa-adesao-valor');
+                    const descontoAplicado = document.getElementById('desconto-aplicado');
+                    const novaContaMensalElement = document.getElementById('nova-conta-mensal');
+                    
+                    if (taxaAdesaoValor) {
+                        taxaAdesaoValor.textContent = 'R$ 0,00';
+                    }
+                    if (descontoAplicado) {
+                        descontoAplicado.textContent = '0%';
+                    }
+                    if (novaContaMensalElement) {
+                        novaContaMensalElement.textContent = 'R$ 0,00';
+                    }
+                }, 100);
+            }
+        }
+        
+        // Inicializar a calculadora
+        document.addEventListener('DOMContentLoaded', function() {
+            atualizarCamposDinamicos();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98974b2bf1bf569e',t:'MTc1OTYwODMyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
